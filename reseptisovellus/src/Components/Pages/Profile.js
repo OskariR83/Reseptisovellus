@@ -494,7 +494,7 @@ const loadRecipes = async (option, id) => {
 </Link>
             </div>
     <h2>Admin Mode</h2>
-    <p>User Management:</p>
+    <p>User Management: User is admin if checked</p>
     {users.map((adminUser) => (
       <div key={adminUser.id} className="admin-user">
         <span>{adminUser.name}</span>
@@ -544,7 +544,7 @@ const loadRecipes = async (option, id) => {
               <button className="cancel-button" onClick={() => setEditMode(false)}data-testid="cancel-edited-user">Cancel</button>
             </div>
     <h2>Admin Mode</h2>
-    <p>User Management:</p>
+    <p>User Management: User is admin if checked</p>
     {users.map((adminUser) => (
       <div key={adminUser.id} className="admin-user">
         <span>{adminUser.name}</span>
@@ -611,6 +611,8 @@ const loadRecipes = async (option, id) => {
       Rating:
       <input
         type="number"
+        min="0"
+        max="5"
         value={editedRating}
         onChange={(e) => setEditedRating(e.target.value)}
         data-testid="edited-rating"
